@@ -54,6 +54,27 @@ const PUBLIC_ROOT_FILES = [
   'manifest.json'
 ];
 
+const { execFileSync } = require('child_process');
+
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}:;,>+~])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+}
+
+function minifyJs(js) {
+  // Safely strip full-line // comments and leading/trailing whitespace per line,
+  // preserving inline code, strings, regexes, and newlines for ASI.
+  return js
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !line.startsWith('//'))
+    .join('\n');
+}
+
 function copyRecursive(src, dest) {
   const stat = fs.statSync(src);
   if (stat.isDirectory()) {
@@ -63,7 +84,17 @@ function copyRecursive(src, dest) {
     }
   } else {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.copyFileSync(src, dest);
+    if (src.endsWith('.css')) {
+      const raw = fs.readFileSync(src, 'utf8');
+      fs.writeFileSync(dest, minifyCss(raw), 'utf8');
+    } else if (src.endsWith('.js') && !src.endsWith('.min.js')) {
+      const raw = fs.readFileSync(src, 'utf8');
+      const min = minifyJs(raw);
+      fs.writeFileSync(dest, min, 'utf8');
+      execFileSync(process.execPath, ['--check', dest], { stdio: 'pipe' });
+    } else {
+      fs.copyFileSync(src, dest);
+    }
   }
 }
 

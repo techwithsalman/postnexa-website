@@ -15,13 +15,13 @@
 (function () {
   'use strict';
 
+  let initialized = false;
+
   // Wait for DOM to be ready
   document.addEventListener('DOMContentLoaded', initInlinePlayer);
   if (document.readyState === 'interactive' || document.readyState === 'complete') {
     initInlinePlayer();
   }
-
-  let initialized = false;
 
   function initInlinePlayer() {
     if (initialized) return;
