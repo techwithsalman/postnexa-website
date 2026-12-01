@@ -499,7 +499,7 @@
           <p class="th-dropzone-desc">Convert to high-performance WebP format</p>
           <label class="sc-btn sc-btn-primary" style="cursor: pointer; padding: 10px 22px; font-size: 14px;">
             <span>Choose Image</span>
-            <input type="file" id="converterFileInput" accept="image/jpeg,image/png" style="display: none;">
+            <input type="file" id="converterFileInput" accept="image/jpeg,image/png" style="display: none;" aria-label="ConverterFileInput">
           </label>
         </div>
 
@@ -512,7 +512,7 @@
                 <span>WebP Quality:</span>
                 <span class="th-slider-val" id="converterQualityVal">85%</span>
               </label>
-              <input type="range" id="converterQuality" class="th-range-slider" min="20" max="100" value="85">
+              <input type="range" id="converterQuality" class="th-range-slider" min="20" max="100" value="85" aria-label="ConverterQuality">
             </div>
             <div class="th-controls-right">
               <button type="button" class="th-btn th-btn-secondary" id="converterResetBtn">↻ Reset</button>

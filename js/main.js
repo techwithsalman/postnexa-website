@@ -107,6 +107,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Escape Key to Dismiss Open Mega Menus and Restore Focus
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const openItem = document.querySelector('.sc-nav-item.is-open');
+      if (openItem) {
+        const openBtn = openItem.querySelector('.sc-nav-head');
+        closeAllMegaMenus();
+        if (openBtn) openBtn.focus();
+      }
+    }
+  });
+
   // -------------------------------------------------------------------------
   // 3. Consolidated Mobile Navigation Drawer & Backdrop
   // -------------------------------------------------------------------------

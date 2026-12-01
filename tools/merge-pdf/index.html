@@ -502,7 +502,7 @@
           <p class="th-dropzone-desc">Combine 2 or more files into a single unified PDF</p>
           <label class="sc-btn sc-btn-primary" style="cursor: pointer; padding: 10px 22px; font-size: 14px;">
             <span>Choose PDF Files</span>
-            <input type="file" id="mergePdfFileInput" accept="application/pdf" multiple style="display: none;">
+            <input type="file" id="mergePdfFileInput" accept="application/pdf" multiple style="display: none;" aria-label="MergePdfFileInput">
           </label>
         </div>
 
@@ -515,7 +515,7 @@
             <div style="display: flex; gap: 8px;">
               <label class="th-btn th-btn-secondary" style="cursor: pointer; font-size: 12px; padding: 6px 12px;">
                 <span>+ Add More PDFs</span>
-                <input type="file" id="mergePdfAddMore" accept="application/pdf" multiple style="display: none;" onchange="document.getElementById('mergePdfFileInput').files = this.files; document.getElementById('mergePdfFileInput').dispatchEvent(new Event('change'));">
+                <input type="file" id="mergePdfAddMore" accept="application/pdf" multiple style="display: none;" onchange="document.getElementById('mergePdfFileInput').files = this.files; document.getElementById('mergePdfFileInput').dispatchEvent(new Event('change'));" aria-label="MergePdfAddMore">
               </label>
               <button type="button" class="th-btn th-btn-secondary" id="mergePdfResetBtn">↻ Clear All</button>
             </div>

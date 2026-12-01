@@ -501,7 +501,7 @@
           <p class="th-dropzone-desc">Convert to compact JPEG with white background fill</p>
           <label class="sc-btn sc-btn-primary" style="cursor: pointer; padding: 10px 22px; font-size: 14px;">
             <span>Choose PNG File</span>
-            <input type="file" id="converterFileInput" accept="image/png" style="display: none;">
+            <input type="file" id="converterFileInput" accept="image/png" style="display: none;" aria-label="ConverterFileInput">
           </label>
         </div>
 
@@ -514,7 +514,7 @@
                 <span>Output Quality:</span>
                 <span class="th-slider-val" id="converterQualityVal">90%</span>
               </label>
-              <input type="range" id="converterQuality" class="th-range-slider" min="20" max="100" value="90">
+              <input type="range" id="converterQuality" class="th-range-slider" min="20" max="100" value="90" aria-label="ConverterQuality">
             </div>
             <div class="th-controls-right">
               <button type="button" class="th-btn th-btn-secondary" id="converterResetBtn">↻ Reset</button>
