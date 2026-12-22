@@ -36,6 +36,7 @@
 
     let currentFile = null;
     let currentImg = null;
+    let origUrl = null;
     let compressedUrl = null;
 
     function showError(msg) {
@@ -57,7 +58,7 @@
           canvas.height = img.height;
           const ctx = canvas.getContext('2d');
 
-          const mimeType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+          const mimeType = file.type === 'image/png' ? (quality < 100 ? 'image/webp' : 'image/png') : (file.type === 'image/webp' ? 'image/webp' : 'image/jpeg');
           if (mimeType === 'image/jpeg') {
             ctx.fillStyle = '#FFFFFF';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -77,13 +78,15 @@
               if (compSize) compSize.textContent = formatBytes(blob.size);
 
               const savedBytes = file.size - blob.size;
-              const savedPct = Math.max(0, Math.round((savedBytes / file.size) * 100));
-              if (compSaved) compSaved.textContent = `Saved ${savedPct}%`;
+              const savedPct = Math.round((savedBytes / file.size) * 100);
+              if (compSaved) {
+                compSaved.textContent = savedPct >= 0 ? `Saved ${savedPct}%` : `+${Math.abs(savedPct)}% (already optimized)`;
+              }
 
               if (downloadBtn) {
                 downloadBtn.href = compressedUrl;
                 const baseName = file.name.substring(0, file.name.lastIndexOf('.')) || 'image';
-                const ext = mimeType === 'image/png' ? 'png' : 'jpg';
+                const ext = mimeType === 'image/png' ? 'png' : mimeType === 'image/webp' ? 'webp' : 'jpg';
                 downloadBtn.download = `compressed_${baseName}.${ext}`;
                 downloadBtn.style.display = 'inline-flex';
               }
@@ -112,7 +115,9 @@
 
       currentFile = file;
       if (origSize) origSize.textContent = formatBytes(file.size);
-      if (origPreview) origPreview.src = URL.createObjectURL(file);
+      if (origUrl) URL.revokeObjectURL(origUrl);
+      origUrl = URL.createObjectURL(file);
+      if (origPreview) origPreview.src = origUrl;
 
       if (controls) controls.style.display = 'block';
       if (dropzone) dropzone.style.display = 'none';
@@ -152,7 +157,9 @@
       resetBtn.addEventListener('click', () => {
         currentFile = null;
         currentImg = null;
+        if (origUrl) URL.revokeObjectURL(origUrl);
         if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+        origUrl = null;
         compressedUrl = null;
         fileInput.value = '';
         if (controls) controls.style.display = 'none';
@@ -420,7 +427,9 @@
       }
       currentFile = file;
       if (origSize) origSize.textContent = formatBytes(file.size);
-      if (origPreview) origPreview.src = URL.createObjectURL(file);
+      if (origUrl) URL.revokeObjectURL(origUrl);
+      origUrl = URL.createObjectURL(file);
+      if (origPreview) origPreview.src = origUrl;
 
       if (dropzone) dropzone.style.display = 'none';
       if (controls) controls.style.display = 'block';

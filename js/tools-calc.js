@@ -100,9 +100,15 @@
     // Default target date to today
     targetInput.value = new Date().toISOString().split('T')[0];
 
+    function parseLocalDate(val) {
+      if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return new Date(NaN);
+      const [y, m, d] = val.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
     function calculate() {
-      const birth = new Date(birthInput.value);
-      const target = new Date(targetInput.value);
+      const birth = parseLocalDate(birthInput.value);
+      const target = parseLocalDate(targetInput.value);
 
       if (isNaN(birth.getTime()) || isNaN(target.getTime()) || birth > target) {
         if (mainAgeEl) mainAgeEl.textContent = 'Please select a valid birth date.';

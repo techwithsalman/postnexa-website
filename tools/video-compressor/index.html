@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z21MY13818"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z21MY13818');
+  </script>
+
+  <!-- Google AdSense Verification -->
+  <meta name="google-adsense-account" content="ca-pub-3939699405255147">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3939699405255147" crossorigin="anonymous"></script>
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Free In-Browser Video Compressor — Shrink MP4 &amp; WebM | PostNexa</title>
+  <meta name="description" content="Compress MP4 and WebM videos directly in your browser using FFmpeg WebAssembly. Adjust resolution and CRF quality without uploading files to any server.">
+  <link rel="canonical" href="https://postnexa.world/tools/video-compressor/">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PostNexa">
+  <meta property="og:url" content="https://postnexa.world/tools/video-compressor/">
+  <meta property="og:title" content="Free In-Browser Video Compressor — Shrink MP4 &amp; WebM | PostNexa">
+  <meta property="og:description" content="Compress MP4 and WebM videos directly in your browser using FFmpeg WebAssembly. Adjust resolution and CRF quality without uploading files to any server.">
+  <meta property="og:image" content="https://postnexa.world/assets/images/dashboard-hero.svg">
+
+  <!-- Twitter Sharing Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free In-Browser Video Compressor — Shrink MP4 &amp; WebM | PostNexa">
+  <meta name="twitter:description" content="Compress MP4 and WebM videos directly in your browser using FFmpeg WebAssembly. Adjust resolution and CRF quality without uploading files to any server.">
+  <meta name="twitter:image" content="https://postnexa.world/assets/images/dashboard-hero.svg">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Free In-Browser Video Compressor",
+      "url": "https://postnexa.world/tools/video-compressor/",
+      "description": "Compress MP4 and WebM videos directly in your browser using FFmpeg WebAssembly. Adjust resolution and CRF quality without uploading files to any server.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "PostNexa",
+        "url": "https://postnexa.world/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://postnexa.world/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free Tools",
+          "item": "https://postnexa.world/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Video Compressor",
+          "item": "https://postnexa.world/tools/video-compressor/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="../../css/style.css?v=20261222-4">
+  <link rel="stylesheet" href="../../css/responsive.css?v=20261222-4">
+  <link rel="stylesheet" href="../../css/tools-hub.css?v=20261222-4">
+
+  <!-- Favicons & App Icons -->
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/logos/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/logos/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/logos/android-chrome-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/logos/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta name="theme-color" content="#F16A21">
+</head>
+<body>
+
+  <header class="sc-header" id="scHeader">
+    <div class="sc-container-wide sc-header-inner">
+      
+      <!-- Brand Logo -->
+      <a href="../../index.html" class="sc-logo-link" aria-label="PostNexa Home">
+        <img src="../../assets/logos/postnexa-logo.png" alt="PostNexa by Tech With Salman" class="sc-logo-img" width="168" height="36" fetchpriority="high">
+      </a>
+
+      <!-- Desktop Navigation Links & Mega Menus -->
+      <nav class="sc-nav-desktop" aria-label="Primary Navigation">
+        <ul class="sc-nav-list">
+          
+          <!-- Menu Item: Solutions -->
+          <li class="sc-nav-item">
+            <button type="button" class="sc-nav-head" aria-expanded="false" aria-haspopup="true">
+              Solutions
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="sc-mega-menu">
+              <div class="sc-container-wide">
+                <div class="sc-mega-grid sc-mega-solutions">
+                  
+                  <!-- Col 1: Overview -->
+                  <div class="sc-mega-col">
+                    <h3 class="sc-mega-lead">Solutions Overview</h3>
+                    <p class="sc-mega-desc">PostNexa brings structured content planning and multi-account publishing into one workspace tailored for your role.</p>
+                    <a href="../../solutions/index.html" class="sc-card-link" style="margin-top: 16px;">View All Solutions ➔</a>
+                  </div>
+
+                  <!-- Col 2: By Use Case -->
+                  <div class="sc-mega-col">
+                    <h4 class="sc-mega-col-title">By Role &amp; Team</h4>
+                    <ul class="sc-mega-list">
+                      <li><a href="../../solutions/creators/index.html" class="sc-mega-link"><img src="../../assets/icons/publish.svg" class="sc-mega-link-icon" alt="">For Content Creators</a></li>
+                      <li><a href="../../solutions/small-businesses/index.html" class="sc-mega-link"><img src="../../assets/icons/heart.svg" class="sc-mega-link-icon" alt="">For Small Businesses</a></li>
+                      <li><a href="../../solutions/agencies/index.html" class="sc-mega-link"><img src="../../assets/icons/analytics.svg" class="sc-mega-link-icon" alt="">For Marketing Agencies</a></li>
+                      <li><a href="../../solutions/social-media-managers/index.html" class="sc-mega-link"><img src="../../assets/icons/engage.svg" class="sc-mega-link-icon" alt="">For Social Media Managers</a></li>
+                      <li><a href="../../solutions/teams/index.html" class="sc-mega-link"><img src="../../assets/icons/support.svg" class="sc-mega-link-icon" alt="">For Growing Teams</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Col 3: Core Capabilities -->
+                  <div class="sc-mega-col">
+                    <h4 class="sc-mega-col-title">Platform Highlights</h4>
+                    <ul class="sc-mega-list">
+                      <li><a href="../../features/social-media-scheduling/index.html" class="sc-mega-link"><span class="sc-badge-status sc-badge-live">Live</span> Multi-Account Scheduling</a></li>
+                      <li><a href="../../features/content-calendar/index.html" class="sc-mega-link"><span class="sc-badge-status sc-badge-live">Live</span> Visual Content Calendar</a></li>
+                      <li><a href="../../features/social-publishing/index.html" class="sc-mega-link"><span class="sc-badge-status sc-badge-live">Live</span> Direct Channel Publishing</a></li>
+                      <li><a href="../../features/ai-caption-writer/index.html" class="sc-mega-link"><span class="sc-badge-status sc-badge-dev">Beta</span> AI Caption Generator</a></li>
+                      <li><a href="../../features/automation/index.html" class="sc-mega-link"><span class="sc-badge-status sc-badge-soon">Planned</span> Cloud Auto-Queues</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Col 4: Parent Attribution Card -->
+                  <div class="sc-mega-col">
+                    <div class="sc-mega-demo-card">
+                      <div>
+                        <h4>Developed by Tech With Salman</h4>
+                        <p>Designed as a modern social media management platform for creators and digital teams.</p>
+                      </div>
+                      <a href="https://app.postnexa.world/" class="sc-btn sc-btn-yellow sc-btn-pill" target="_blank" rel="noopener">Launch App ➔</a>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Menu Item: Features -->
+          <li class="sc-nav-item">
+            <button type="button" class="sc-nav-head" aria-expanded="false" aria-haspopup="true">
+              Features
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="sc-mega-menu">
+              <div class="sc-container-wide">
+                <div class="sc-mega-grid sc-mega-features">
+                  
+                  <!-- Col 1: Overview -->
+                  <div class="sc-mega-col">
+                    <h3 class="sc-mega-lead">Core Features</h3>
+                    <p class="sc-mega-desc">Plan, organize, and publish social media content across official APIs with transparent development status.</p>
+                    <a href="../../features/index.html" class="sc-card-link" style="margin-top: 16px;">Browse All 12 Features ➔</a>
+                  </div>
+
+                  <!-- Col 2: Feature Links -->
+                  <div class="sc-mega-col">
+                    <h4 class="sc-mega-col-title">Publishing &amp; Planning</h4>
+                    <ul class="sc-mega-list">
+                      <li><a href="../../features/social-media-scheduling/index.html" class="sc-mega-link"><img src="../../assets/icons/calendar.svg" class="sc-mega-link-icon" alt="">Post Scheduling</a></li>
+                      <li><a href="../../features/content-calendar/index.html" class="sc-mega-link"><img src="../../assets/icons/publish.svg" class="sc-mega-link-icon" alt="">Content Calendar</a></li>
+                      <li><a href="../../features/social-publishing/index.html" class="sc-mega-link"><img src="../../assets/icons/publish.svg" class="sc-mega-link-icon" alt="">Social Publishing</a></li>
+                      <li><a href="../../features/bulk-scheduling/index.html" class="sc-mega-link"><img src="../../assets/icons/calendar.svg" class="sc-mega-link-icon" alt="">Bulk Scheduling</a></li>
+                      <li><a href="../../features/ai-caption-writer/index.html" class="sc-mega-link"><img src="../../assets/icons/ai-bot.svg" class="sc-mega-link-icon" alt="">AI Caption Writer</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Col 3: Advanced & Intelligence -->
+                  <div class="sc-mega-col">
+                    <h4 class="sc-mega-col-title">Intelligence &amp; Growth</h4>
+                    <ul class="sc-mega-list">
+                      <li><a href="../../features/ai-content-generator/index.html" class="sc-mega-link"><img src="../../assets/icons/ai-bot.svg" class="sc-mega-link-icon" alt="">AI Content Generator</a></li>
+                      <li><a href="../../features/ai-image-generator/index.html" class="sc-mega-link"><img src="../../assets/icons/ai-bot.svg" class="sc-mega-link-icon" alt="">AI Image Creator</a></li>
+                      <li><a href="../../features/design-studio/index.html" class="sc-mega-link"><img src="../../assets/icons/star.svg" class="sc-mega-link-icon" alt="">Design Studio</a></li>
+                      <li><a href="../../features/analytics/index.html" class="sc-mega-link"><img src="../../assets/icons/analytics.svg" class="sc-mega-link-icon" alt="">Analytics &amp; Reports</a></li>
+                      <li><a href="../../features/social-inbox/index.html" class="sc-mega-link"><img src="../../assets/icons/engage.svg" class="sc-mega-link-icon" alt="">Social Inbox</a></li>
+                      <li><a href="../../features/team-collaboration/index.html" class="sc-mega-link"><img src="../../assets/icons/support.svg" class="sc-mega-link-icon" alt="">Team Collaboration</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Col 4: Integrations Spotlight -->
+                  <div class="sc-mega-col">
+                    <div class="sc-mega-demo-card">
+                      <div>
+                        <h4>Connected Platforms</h4>
+                        <p>Support for Facebook, Instagram, YouTube, TikTok, LinkedIn, and more.</p>
+                      </div>
+                      <a href="../../integrations/" class="sc-btn sc-btn-yellow sc-btn-pill">View Integrations ➔</a>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Menu Item: Tools -->
+          <li class="sc-nav-item">
+            <button type="button" class="sc-nav-head is-active" aria-expanded="false" aria-haspopup="true">
+              Tools
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="sc-mega-menu">
+              <div class="sc-container-wide">
+                <div class="sc-mega-grid sc-mega-solutions">
+                  
+                  <!-- Col 1: Overview -->
+                  <div class="sc-mega-col">
+                    <span class="sc-badge-status sc-badge-live">23 Free Tools</span>
+                    <h3 class="sc-mega-lead">Free Tools Hub</h3>
+                    <p class="sc-mega-desc">100% free in-browser utilities: image optimization, PDF editing, text formatting, calculators, and social media tools.</p>
+                    <a href="../../tools/index.html" class="sc-card-link" style="margin-top: 16px;">Browse All 23 Free Tools ➔</a>
+                  </div>
+
+                  <!-- Col 2: Image & PDF Tools -->
+                  <div class="sc-mega-col">
+                    <h4 class="sc-mega-col-title">Image &amp; PDF Tools</h4>
+                    <ul class="sc-mega-list">
+                      <li><a href="../../tools/image-compressor/index.html" class="sc-mega-link"><img src="../../assets/icons/publish.svg" class="sc-mega-link-icon" alt="">Image Compressor</a></li>
+                      <li><a href="../../tools/image-resizer/index.html" class="sc-mega-link"><img src="../../assets/icons/publish.svg" class="sc-mega-link-icon" alt="">Image Resizer</a></li>
+                      <li><a href="../../tools/images-to-webp/index.html" class="sc-mega-link"><img src="../../assets/icons/publish.svg" class="sc-mega-link-icon" alt="">Images to WebP</a></li>
+                      <li><a href="../../tools/merge-pdf/index.html" class="sc-mega-link"><img src="../../assets/icons/calendar.svg" class="sc-mega-link-icon" alt="">Merge PDF</a></li>
+                      <li><a href="../../tools/split-pdf/index.html" class="sc-mega-link"><img src="../../assets/icons/calendar.svg" class="sc-mega-link-icon" alt="">Split PDF</a></li>
+                      <li><a href="../../tools/compress-pdf/index.html" class="sc-mega-link"><img src="../../assets/icons/calendar.svg" class="sc-mega-link-icon" alt="">Compress PDF</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Col 3: Text & Calculators -->
+                  <div class="sc-mega-col">
+                    <h4 class="sc-mega-col-title">Text &amp; Calculators</h4>
+                    <ul class="sc-mega-list">
+                      <li><a href="../../tools/word-counter/index.html" class="sc-mega-link"><img src="../../assets/icons/ai-bot.svg" class="sc-mega-link-icon" alt="">Word Counter</a></li>
+                      <li><a href="../../tools/character-counter/index.html" class="sc-mega-link"><img src="../../assets/icons/ai-bot.svg" class="sc-mega-link-icon" alt="">Character Counter</a></li>
+                      <li><a href="../../tools/case-converter/index.html" class="sc-mega-link"><img src="../../assets/icons/star.svg" class="sc-mega-link-icon" alt="">Case Converter</a></li>
+                      <li><a href="../../tools/percentage-calculator/index.html" class="sc-mega-link"><img src="../../assets/icons/analytics.svg" class="sc-mega-link-icon" alt="">Percentage Calculator</a></li>
+                      <li><a href="../../tools/age-calculator/index.html" class="sc-mega-link"><img src="../../assets/icons/calendar.svg" class="sc-mega-link-icon" alt="">Age Calculator</a></li>
+                      <li><a href="../../tools/discount-calculator/index.html" class="sc-mega-link"><img src="../../assets/icons/analytics.svg" class="sc-mega-link-icon" alt="">Discount Calculator</a></li>
+                    </ul>
+                  </div>
+
+                  <!-- Col 4: Social Media Tools -->
+                  <div class="sc-mega-col">
+                    <h4 class="sc-mega-col-title">Social Media Tools</h4>
+                    <ul class="sc-mega-list">
+                      <li><a href="../../tools/caption-generator/index.html" class="sc-mega-link"><img src="../../assets/icons/ai-bot.svg" class="sc-mega-link-icon" alt="">AI Caption Generator</a></li>
+                      <li><a href="../../tools/hashtag-generator/index.html" class="sc-mega-link"><img src="../../assets/icons/star.svg" class="sc-mega-link-icon" alt="">Hashtag Generator</a></li>
+                      <li><a href="../../tools/content-calendar-generator/index.html" class="sc-mega-link"><img src="../../assets/icons/calendar.svg" class="sc-mega-link-icon" alt="">Content Calendar</a></li>
+                      <li><a href="../../tools/image-size-checker/index.html" class="sc-mega-link"><img src="../../assets/icons/publish.svg" class="sc-mega-link-icon" alt="">Image Size Checker</a></li>
+                      <li><a href="../../tools/social-media-downloader/index.html" class="sc-mega-link"><img src="../../assets/icons/publish.svg" class="sc-mega-link-icon" alt="">Video Downloader</a></li>
+                    </ul>
+                    <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #E2E8F0;">
+                      <a href="../../tools/index.html" class="sc-card-link" style="font-weight: 700; font-size: 13px;">View All 23 Free Tools ➔</a>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Direct Links -->
+          <li class="sc-nav-item">
+            <a href="../../integrations/" class="sc-nav-head">Integrations</a>
+          </li>
+          <li class="sc-nav-item">
+            <a href="../../pricing/index.html" class="sc-nav-head">Pricing</a>
+          </li>
+          <li class="sc-nav-item">
+            <a href="../../about/index.html" class="sc-nav-head">About</a>
+          </li>
+          <li class="sc-nav-item">
+            <a href="../../blog/index.html" class="sc-nav-head">Blog</a>
+          </li>
+          <li class="sc-nav-item">
+            <a href="../../contact/index.html" class="sc-nav-head">Contact</a>
+          </li>
+
+        </ul>
+      </nav>
+
+      <!-- Right Header Actions (Login + CTA) -->
+      <div class="sc-header-actions">
+        <a href="https://app.postnexa.world/login" class="sc-login-link" target="_blank" rel="noopener">Login</a>
+        <a href="https://app.postnexa.world/signup" class="sc-header-cta" target="_blank" rel="noopener">
+          <span>Get Started</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <!-- Mobile Hamburger Toggle Button -->
+        <button type="button" class="sc-hamburger-btn" id="scMobileToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="scMobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Slideout Navigation Menu -->
+  <div class="sc-mobile-drawer" id="scMobileDrawer" aria-label="Mobile Navigation">
+    <div class="sc-mobile-drawer-header">
+      <a href="../../index.html" class="sc-logo-link" aria-label="PostNexa Home">
+        <img src="../../assets/logos/postnexa-logo.png" alt="PostNexa by Tech With Salman" class="sc-logo-img">
+      </a>
+      <button type="button" class="sc-mobile-close-btn" id="scMobileClose" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <ul class="sc-mobile-list">
+      
+      <li class="sc-mobile-item">
+        <button type="button" class="sc-mobile-link-head" aria-expanded="false">
+          <span>Solutions</span>
+          <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="sc-mobile-submenu">
+          <a href="../../solutions/index.html" class="sc-mobile-sublink">Solutions Overview</a>
+          <a href="../../solutions/creators/index.html" class="sc-mobile-sublink">For Content Creators</a>
+          <a href="../../solutions/small-businesses/index.html" class="sc-mobile-sublink">For Small Businesses</a>
+          <a href="../../solutions/agencies/index.html" class="sc-mobile-sublink">For Marketing Agencies</a>
+          <a href="../../solutions/social-media-managers/index.html" class="sc-mobile-sublink">For Social Media Managers</a>
+          <a href="../../solutions/teams/index.html" class="sc-mobile-sublink">For Growing Teams</a>
+        </div>
+      </li>
+
+      <li class="sc-mobile-item">
+        <button type="button" class="sc-mobile-link-head" aria-expanded="false">
+          <span>Features</span>
+          <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="sc-mobile-submenu">
+          <a href="../../features/index.html" class="sc-mobile-sublink">All Features</a>
+          <a href="../../features/social-media-scheduling/index.html" class="sc-mobile-sublink">Social Media Scheduling</a>
+          <a href="../../features/content-calendar/index.html" class="sc-mobile-sublink">Content Calendar</a>
+          <a href="../../features/social-publishing/index.html" class="sc-mobile-sublink">Social Publishing</a>
+          <a href="../../features/bulk-scheduling/index.html" class="sc-mobile-sublink">Bulk CSV Scheduling</a>
+          <a href="../../features/ai-caption-writer/index.html" class="sc-mobile-sublink">AI Caption Writer</a>
+          <a href="../../features/ai-content-generator/index.html" class="sc-mobile-sublink">AI Content Generator</a>
+          <a href="../../features/ai-image-generator/index.html" class="sc-mobile-sublink">AI Image Creator</a>
+          <a href="../../features/design-studio/index.html" class="sc-mobile-sublink">Design Studio</a>
+          <a href="../../features/analytics/index.html" class="sc-mobile-sublink">Analytics &amp; Reports</a>
+          <a href="../../features/social-inbox/index.html" class="sc-mobile-sublink">Social Inbox</a>
+          <a href="../../features/automation/index.html" class="sc-mobile-sublink">Automation Workflows</a>
+          <a href="../../features/team-collaboration/index.html" class="sc-mobile-sublink">Team Collaboration</a>
+        </div>
+      </li>
+
+      <li class="sc-mobile-item">
+        <button type="button" class="sc-mobile-link-head" aria-expanded="false">
+          <span>Free Tools Hub (23)</span>
+          <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="sc-mobile-submenu">
+          <a href="../../tools/index.html" class="sc-mobile-sublink" style="font-weight: 700; color: var(--color-primary);">★ Browse All 23 Free Tools Hub</a>
+          <div style="padding: 8px 12px 3px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #94A3B8;">Social Media Tools</div>
+          <a href="../../tools/caption-generator/index.html" class="sc-mobile-sublink">AI Caption Generator</a>
+          <a href="../../tools/hashtag-generator/index.html" class="sc-mobile-sublink">Viral Hashtag Generator</a>
+          <a href="../../tools/content-calendar-generator/index.html" class="sc-mobile-sublink">Content Calendar Tool</a>
+          <a href="../../tools/image-size-checker/index.html" class="sc-mobile-sublink">Image Size Checker</a>
+          <a href="../../tools/social-media-downloader/index.html" class="sc-mobile-sublink">Social Media Video Downloader</a>
+          <div style="padding: 8px 12px 3px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #94A3B8;">Image &amp; PDF Tools</div>
+          <a href="../../tools/image-compressor/index.html" class="sc-mobile-sublink">Image Compressor</a>
+          <a href="../../tools/image-resizer/index.html" class="sc-mobile-sublink">Image Resizer</a>
+          <a href="../../tools/jpg-to-png/index.html" class="sc-mobile-sublink">JPG to PNG</a>
+          <a href="../../tools/png-to-jpg/index.html" class="sc-mobile-sublink">PNG to JPG</a>
+          <a href="../../tools/images-to-webp/index.html" class="sc-mobile-sublink">Images to WebP</a>
+          <a href="../../tools/merge-pdf/index.html" class="sc-mobile-sublink">Merge PDF</a>
+          <a href="../../tools/split-pdf/index.html" class="sc-mobile-sublink">Split PDF</a>
+          <a href="../../tools/compress-pdf/index.html" class="sc-mobile-sublink">Compress PDF</a>
+          <a href="../../tools/images-to-pdf/index.html" class="sc-mobile-sublink">Images to PDF</a>
+          <div style="padding: 8px 12px 3px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #94A3B8;">Text &amp; Calculators</div>
+          <a href="../../tools/word-counter/index.html" class="sc-mobile-sublink">Word Counter</a>
+          <a href="../../tools/character-counter/index.html" class="sc-mobile-sublink">Character Counter</a>
+          <a href="../../tools/case-converter/index.html" class="sc-mobile-sublink">Case Converter</a>
+          <a href="../../tools/remove-duplicate-lines/index.html" class="sc-mobile-sublink">Remove Duplicate Lines</a>
+          <a href="../../tools/text-cleaner/index.html" class="sc-mobile-sublink">Text Cleaner</a>
+          <a href="../../tools/percentage-calculator/index.html" class="sc-mobile-sublink">Percentage Calculator</a>
+          <a href="../../tools/age-calculator/index.html" class="sc-mobile-sublink">Age Calculator</a>
+          <a href="../../tools/discount-calculator/index.html" class="sc-mobile-sublink">Discount Calculator</a>
+          <a href="../../tools/unit-converter/index.html" class="sc-mobile-sublink">Unit Converter</a>
+        </div>
+      </li>
+
+      <li class="sc-mobile-item">
+        <a href="../../integrations/" class="sc-mobile-direct-link">Integrations</a>
+      </li>
+      <li class="sc-mobile-item">
+        <a href="../../pricing/index.html" class="sc-mobile-direct-link">Pricing</a>
+      </li>
+      <li class="sc-mobile-item">
+        <a href="../../about/index.html" class="sc-mobile-direct-link">About PostNexa</a>
+      </li>
+      <li class="sc-mobile-item">
+        <a href="../../blog/index.html" class="sc-mobile-direct-link">Blog &amp; Guides</a>
+      </li>
+      <li class="sc-mobile-item">
+        <a href="../../changelog/index.html" class="sc-mobile-direct-link">Changelog</a>
+      </li>
+      <li class="sc-mobile-item">
+        <a href="../../roadmap/index.html" class="sc-mobile-direct-link">Product Roadmap</a>
+      </li>
+      <li class="sc-mobile-item">
+        <a href="../../contact/index.html" class="sc-mobile-direct-link">Contact Support</a>
+      </li>
+
+    </ul>
+
+    <div class="sc-mobile-actions">
+      <a href="https://app.postnexa.world/login" class="sc-btn sc-btn-secondary" target="_blank" rel="noopener" style="width: 100%; justify-content: center;">Log In</a>
+      <a href="https://app.postnexa.world/signup" class="sc-btn sc-btn-primary sc-btn-pill" target="_blank" rel="noopener" style="width: 100%; justify-content: center;">Get Started ➔</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="mainContent">
+    <section class="sc-inner-hero" style="padding: 48px 0 32px; background: linear-gradient(180deg, #FFF9F5 0%, #FFFFFF 100%);">
+      <div class="sc-container">
+        <nav class="sc-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Home</a>
+          <span class="sc-breadcrumb-sep">/</span>
+          <a href="../index.html">Free Tools</a>
+          <span class="sc-breadcrumb-sep">/</span>
+          <span>Video Compressor</span>
+        </nav>
+
+        <div class="sc-inner-hero-content" style="max-width: 840px; margin: 0 auto; text-align: center;">
+          <div style="margin-bottom: 12px;">
+            <span class="sc-badge-status sc-badge-live">100% Client-Side Private • FFmpeg WASM</span>
+          </div>
+          <h1 class="sc-inner-hero-title" style="font-size: clamp(28px, 4vw, 42px); line-height: 1.25; margin-bottom: 14px;">
+            Free In-Browser Video Compressor
+          </h1>
+          <p class="sc-inner-hero-desc" style="font-size: 16px; color: #475569; max-width: 720px; margin: 0 auto;">
+            Reduce MP4 and WebM file sizes for faster social uploads, emails, and web embeds using private FFmpeg WebAssembly compression.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Tool Interface -->
+    <section style="padding: 20px 0 48px;">
+      <div class="sc-container">
+        <div class="sc-tool-box">
+          <div class="sc-tool-card">
+
+            <h2 class="sc-tool-title">Compress MP4 or WebM Video</h2>
+            <p class="sc-tool-subtitle">Choose a target resolution and CRF compression level to shrink your video locally.</p>
+
+            <div class="th-dropzone" id="vidCompDropzone">
+              <svg class="th-dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              </svg>
+              <h3 class="th-dropzone-title">Drag &amp; drop your video file here</h3>
+              <p class="th-dropzone-desc">Supports MP4 and WebM up to 150MB • Processed locally via FFmpeg.wasm</p>
+              <span class="sc-btn sc-btn-primary" style="padding: 10px 22px; font-size: 14px;">Choose Video File</span>
+            </div>
+            <input type="file" id="vidCompFileInput" accept="video/mp4,video/webm,.mp4,.webm" style="display: none;" aria-label="Upload video file">
+
+            <div id="vidCompError" class="th-alert th-alert-danger" style="display: none;"></div>
+
+            <div id="vidCompProgressWrap" class="th-progress-wrap">
+              <div id="vidCompProgressLabel" class="th-progress-label">Initializing FFmpeg...</div>
+              <div class="th-progress-track">
+                <div id="vidCompProgressBar" class="th-progress-bar"></div>
+              </div>
+            </div>
+
+            <div id="vidCompControls" style="display: none;">
+              <div class="th-controls-bar">
+                <div class="th-controls-left">
+                  <span id="vidCompInfo" style="font-size: 14px; font-weight: 700; color: #1E293B;">Video loaded</span>
+                </div>
+                <div class="th-controls-right">
+                  <label class="th-slider-label" for="vidCompResSelect">
+                    Resolution:
+                    <select id="vidCompResSelect" class="th-calc-input" style="width: auto; font-size: 14px; padding: 7px 10px;">
+                      <option value="orig" selected>Keep Original</option>
+                      <option value="1080">1080p (Full HD)</option>
+                      <option value="720">720p (HD)</option>
+                      <option value="480">480p (Compact)</option>
+                    </select>
+                  </label>
+                  <label class="th-slider-label" for="vidCompQualitySelect">
+                    Compression (CRF):
+                    <select id="vidCompQualitySelect" class="th-calc-input" style="width: auto; font-size: 14px; padding: 7px 10px;">
+                      <option value="24">CRF 24 (Higher Quality)</option>
+                      <option value="28" selected>CRF 28 (Balanced)</option>
+                      <option value="32">CRF 32 (Smallest File)</option>
+                    </select>
+                  </label>
+                  <button type="button" class="th-btn th-btn-secondary" id="vidCompResetBtn">↻ Reset</button>
+                </div>
+              </div>
+
+              <div id="vidCompResultBox" class="th-alert th-alert-success" style="display: none;"></div>
+
+              <div class="th-action-row" style="justify-content: center;">
+                <button type="button" id="vidCompActionBtn" class="th-btn th-btn-primary" style="padding: 14px 28px; font-size: 15px;">
+                  Compress Video Now
+                </button>
+                <button type="button" id="vidCompDownloadBtn" class="th-btn th-btn-success" style="display: none; padding: 14px 28px; font-size: 15px;">
+                  ⬇ Download Compressed MP4
+                </button>
+              </div>
+            </div>
+            <div class="th-privacy-note">
+              <strong>Privacy &amp; Processing Disclosure:</strong> 100% client-side compression via FFmpeg WebAssembly (<code>@ffmpeg/ffmpeg</code>). On your first run, the browser downloads a ~31MB WASM core from CDN and caches it locally. To keep your browser tab stable, input videos are capped at a 150MB browser memory limit.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Guide, Features, FAQs & Related Links -->
+    <section style="padding: 16px 0 72px; background-color: var(--color-bg-light);">
+      <div class="sc-container" style="max-width: 920px;">
+
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 32px; margin-bottom: 32px;">
+          <h2 style="font-size: 24px; font-weight: 800; color: #0F172A; margin-top: 0;">How to Use Free In-Browser Video Compressor</h2>
+          <ol style="padding-left: 20px; line-height: 1.75; color: #334155; font-size: 15.5px;">
+              <li><strong>Step 1:</strong> Drop an MP4 or WebM video (up to 150MB) into the upload box or click <strong>Choose Video File</strong>.</li>
+              <li><strong>Step 2:</strong> Select whether to keep the original resolution or downscale to <code>1080p</code>, <code>720p</code>, or <code>480p</code>.</li>
+              <li><strong>Step 3:</strong> Pick a Constant Rate Factor (CRF): <code>24</code> for sharper detail, <code>28</code> for balanced savings, or <code>32</code> for maximum compression.</li>
+              <li><strong>Step 4:</strong> Click <strong>Compress Video Now</strong>, wait for FFmpeg WebAssembly to finish encoding, and download your <code>_compressed.mp4</code>.</li>
+          </ol>
+
+          <h2 style="font-size: 22px; font-weight: 800; color: #0F172A; margin-top: 28px;">Key Capabilities</h2>
+          <ul style="padding-left: 20px; line-height: 1.75; color: #334155; font-size: 15.5px;">
+              <li><strong>Private Local Encoding:</strong> Videos are transcoded with H.264 and AAC inside your browser—never uploaded to external servers.</li>
+              <li><strong>Web-Ready Faststart:</strong> Outputs MP4 files with <code>+faststart</code> metadata so videos begin streaming immediately on social platforms.</li>
+              <li><strong>Smart Resolution Scaling:</strong> Downscale 4K or 1080p clips to 720p or 480p while automatically preserving aspect ratio.</li>
+              <li><strong>Exact Size Savings Report:</strong> Displays your compressed file size and percentage reduction as soon as encoding completes.</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom: 36px;">
+          <h2 style="font-size: 24px; font-weight: 800; color: #0F172A; margin-bottom: 16px;">Frequently Asked Questions</h2>
+
+          <div class="th-faq-item">
+            <button type="button" class="th-faq-btn" aria-expanded="false">
+              <span>Why does the first compression take a few extra seconds to start?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="th-faq-answer" style="display: none;">
+              <p style="margin: 0;">On the first run in a session, your browser downloads the ~31MB FFmpeg WebAssembly core so it can run video encoding locally without a server.</p>
+            </div>
+          </div>
+
+          <div class="th-faq-item">
+            <button type="button" class="th-faq-btn" aria-expanded="false">
+              <span>Why is there a 150MB file size limit?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="th-faq-answer" style="display: none;">
+              <p style="margin: 0;">WebAssembly runs inside browser RAM. Capping input files at 150MB prevents browser tabs from running out of memory during H.264 transcoding.</p>
+            </div>
+          </div>
+
+          <div class="th-faq-item">
+            <button type="button" class="th-faq-btn" aria-expanded="false">
+              <span>What does CRF mean?</span>
+              <span aria-hidden="true">+</span>
+            </button>
+            <div class="th-faq-answer" style="display: none;">
+              <p style="margin: 0;">CRF (Constant Rate Factor) controls visual quality vs. file size. Lower numbers like 24 preserve more detail; higher numbers like 32 produce smaller files.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 28px; margin-bottom: 32px;">
+          <h2 style="font-size: 20px; font-weight: 800; color: #0F172A; margin: 0 0 14px;">Related Free Tools</h2>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;">
+            <a href="../mp4-to-mp3/index.html" class="sc-btn sc-btn-secondary" style="padding: 10px 18px; font-size: 13.5px;">MP4 to MP3 ➔</a>
+            <a href="../image-compressor/index.html" class="sc-btn sc-btn-secondary" style="padding: 10px 18px; font-size: 13.5px;">Image Compressor ➔</a>
+            <a href="../social-media-downloader/index.html" class="sc-btn sc-btn-secondary" style="padding: 10px 18px; font-size: 13.5px;">Social Media Downloader ➔</a>
+          </div>
+
+          <h3 style="font-size: 17px; font-weight: 800; color: #0F172A; margin: 0 0 10px;">Recommended Strategy Guides</h3>
+          <ul style="padding-left: 20px; line-height: 1.75; margin: 0; font-size: 14.5px;">
+              <li><a href="../../blog/tiktok-video-size-format-guide/index.html">TikTok Video Size &amp; Format Guide</a></li>
+              <li><a href="../../blog/repurpose-long-videos-into-short-form-content/index.html">Repurpose Long Videos into Short-Form Content</a></li>
+          </ul>
+        </div>
+
+        <div style="padding: 32px; background: linear-gradient(135deg, #FFF6EE 0%, #FFFBF8 100%); border: 1px solid #FED7AA; border-radius: 18px; text-align: center;">
+          <h2 style="margin-top: 0; font-size: 22px; color: #9A3412;">Plan &amp; Publish Your Content with PostNexa</h2>
+          <p style="margin-bottom: 20px; font-size: 15px; color: #431407; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Pair these free utilities with PostNexa's visual <a href="../../features/content-calendar/index.html">Content Calendar</a> and <a href="../../features/social-media-scheduling/index.html">multi-account scheduler</a> to streamline your workflow.
+          </p>
+          <a href="https://app.postnexa.world/signup" class="sc-btn sc-btn-primary sc-btn-pill" target="_blank" rel="noopener" style="padding: 12px 28px;">Start Free with PostNexa ➔</a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="sc-footer">
+    <div class="sc-container-wide">
+      <div class="sc-footer-grid">
+        <div>
+          <h4 class="sc-footer-col-title">Product Features</h4>
+          <ul class="sc-footer-links">
+            <li><a href="../../features/social-media-scheduling/index.html" class="sc-footer-link">Social Scheduling</a></li>
+            <li><a href="../../features/content-calendar/index.html" class="sc-footer-link">Content Calendar</a></li>
+            <li><a href="../../features/social-publishing/index.html" class="sc-footer-link">Multi-Channel Publishing</a></li>
+            <li><a href="../../features/bulk-scheduling/index.html" class="sc-footer-link">Bulk Scheduling</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="sc-footer-col-title">Solutions</h4>
+          <ul class="sc-footer-links">
+            <li><a href="../../solutions/creators/index.html" class="sc-footer-link">For Content Creators</a></li>
+            <li><a href="../../solutions/small-businesses/index.html" class="sc-footer-link">For Small Businesses</a></li>
+            <li><a href="../../solutions/agencies/index.html" class="sc-footer-link">For Marketing Agencies</a></li>
+            <li><a href="../../solutions/teams/index.html" class="sc-footer-link">For Growing Teams</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="sc-footer-col-title">Free Creator Tools</h4>
+          <ul class="sc-footer-links">
+            <li><a href="../caption-generator/index.html" class="sc-footer-link">Caption Generator</a></li>
+            <li><a href="../hashtag-generator/index.html" class="sc-footer-link">Hashtag Generator</a></li>
+            <li><a href="../content-calendar-generator/index.html" class="sc-footer-link">Calendar Generator</a></li>
+            <li><a href="index.html" class="sc-footer-link">Image Size Checker</a></li>
+            <li><a href="../social-media-downloader/index.html" class="sc-footer-link">Video Downloader</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="sc-footer-col-title">Resources &amp; Company</h4>
+          <ul class="sc-footer-links">
+            <li><a href="../../blog/index.html" class="sc-footer-link">Social Media Blog</a></li>
+            <li><a href="../../about/index.html" class="sc-footer-link">About PostNexa</a></li>
+            <li><a href="../../privacy-policy/index.html" class="sc-footer-link">Privacy Policy</a></li>
+            <li><a href="../../terms/index.html" class="sc-footer-link">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="sc-footer-divider">
+      <div class="sc-footer-bottom">
+        <p>&copy; 2026 PostNexa. All rights reserved. Developed by Tech With Salman.</p>
+        <div class="sc-footer-legal">
+          <a href="../../privacy-policy/index.html">Privacy</a>
+          <a href="../../terms/index.html">Terms</a>
+          <a href="../../cookie-policy/index.html">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/tools-image.js"></script>
+</body>
+</html<!-- Scripts -->
+  <script src="../../js/config.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/tools-core.js?v=20261222-4"></script>
+  <script src="../../js/tools-video.js?v=20261222-4"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.th-faq-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var ans = this.nextElementSibling;
+          var isOpen = ans && ans.style.display === 'block';
+          if (ans) ans.style.display = isOpen ? 'none' : 'block';
+          this.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+    });
+  </script>
+</body>
+</html>

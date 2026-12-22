@@ -14,6 +14,15 @@
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function getPdfLib() {
     return window.PDFLib || null;
   }
@@ -63,7 +72,7 @@
           <div class="th-pdf-item-info">
             <span style="font-size: 20px;">📄</span>
             <div style="min-width: 0; flex: 1;">
-              <div class="th-pdf-item-name">${item.name}</div>
+              <div class="th-pdf-item-name">${escapeHtml(item.name)}</div>
               <div class="th-pdf-item-size">${formatBytes(item.size)}</div>
             </div>
           </div>
@@ -523,7 +532,7 @@
           <div class="th-pdf-item-info">
             <span style="font-size: 20px;">🖼️</span>
             <div style="min-width: 0; flex: 1;">
-              <div class="th-pdf-item-name">${file.name}</div>
+              <div class="th-pdf-item-name">${escapeHtml(file.name)}</div>
               <div class="th-pdf-item-size">${formatBytes(file.size)}</div>
             </div>
           </div>
