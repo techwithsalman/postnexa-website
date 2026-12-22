@@ -1,7 +1,7 @@
 /**
  * PostNexa Blog & Article Interactive Enhancements
  * Handles reading progress bar, FAQ accordions, TOC active state,
- * automatic article counts, category filtering, and live search.
+ * automatic article counts, category filtering, live search, and Load More pagination.
  */
 (function () {
   'use strict';
@@ -66,23 +66,30 @@
       }
     }
 
-    // 4. Blog Listing Page: Automatic Count, Search & Category Filter
+    // 4. Blog Listing Page: Automatic Count, Search, Category Filter & Progressive Load More
     var articlesGrid = document.getElementById('articlesGrid');
     if (articlesGrid) {
+      var INITIAL_LIMIT = 15;
+      var LOAD_STEP = 6;
+
       var searchInput = document.getElementById('blogSearchInput');
       var filterChips = document.querySelectorAll('#blogFilterChips .sc-platform-chip');
       var articles = Array.prototype.slice.call(articlesGrid.querySelectorAll('.sc-blog-card'));
       var emptyState = document.getElementById('blogEmptyState');
       var countLabel = document.getElementById('blogResultsCount');
-      var activeFilter = 'all';
+      var loadMoreWrap = document.getElementById('blogLoadMoreWrap');
+      var loadMoreBtn = document.getElementById('blogLoadMoreBtn');
+      var loadMoreHint = document.getElementById('blogLoadMoreHint');
 
-      // Auto-populate exact article count on "All Articles" chip and results counter
+      var activeFilter = 'all';
+      var visibleLimit = INITIAL_LIMIT;
+
+      // Auto-populate exact article count on "All Articles" chip and category chips
       var allChip = document.querySelector('#blogFilterChips .sc-platform-chip[data-filter="all"]');
       if (allChip) {
         allChip.textContent = 'All Articles (' + articles.length + ')';
       }
 
-      // Auto-populate per-category counts if data-show-count is present
       filterChips.forEach(function (chip) {
         var filterVal = chip.getAttribute('data-filter');
         if (filterVal && filterVal !== 'all') {
@@ -96,11 +103,12 @@
         }
       });
 
-      var applyFilters = function () {
+      var applyFilters = function (animateNew, prevLimit) {
         var query = (searchInput ? searchInput.value : '').toLowerCase().trim();
-        var visibleCount = 0;
+        var matchedArticles = [];
 
         articles.forEach(function (art) {
+          art.classList.remove('is-revealing');
           var title = (art.querySelector('.sc-blog-title') ? art.querySelector('.sc-blog-title').textContent : '').toLowerCase();
           var excerpt = (art.querySelector('.sc-blog-excerpt') ? art.querySelector('.sc-blog-excerpt').textContent : '').toLowerCase();
           var catAttr = (art.getAttribute('data-category') || '').toLowerCase();
@@ -111,23 +119,56 @@
           var matchesCategory = activeFilter === 'all' || cats.indexOf(activeFilter) !== -1;
 
           if (matchesQuery && matchesCategory) {
-            art.style.display = 'flex';
-            visibleCount++;
+            matchedArticles.push(art);
           } else {
             art.style.display = 'none';
+            art.setAttribute('aria-hidden', 'true');
+          }
+        });
+
+        var shownCount = Math.min(visibleLimit, matchedArticles.length);
+
+        matchedArticles.forEach(function (art, idx) {
+          if (idx < visibleLimit) {
+            art.style.display = 'flex';
+            art.removeAttribute('aria-hidden');
+            if (animateNew && typeof prevLimit === 'number' && idx >= prevLimit) {
+              art.classList.add('is-revealing');
+            }
+          } else {
+            art.style.display = 'none';
+            art.setAttribute('aria-hidden', 'true');
           }
         });
 
         if (countLabel) {
-          countLabel.textContent = 'Showing ' + visibleCount + ' of ' + articles.length + ' guides';
+          countLabel.textContent = 'Showing ' + shownCount + ' of ' + matchedArticles.length + ' guides';
         }
+
         if (emptyState) {
-          emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+          emptyState.style.display = matchedArticles.length === 0 ? 'block' : 'none';
+        }
+
+        if (loadMoreWrap && loadMoreBtn) {
+          if (shownCount < matchedArticles.length) {
+            loadMoreWrap.style.display = 'flex';
+            var remaining = matchedArticles.length - shownCount;
+            var nextBatch = Math.min(LOAD_STEP, remaining);
+            loadMoreBtn.setAttribute('aria-label', 'Load ' + nextBatch + ' more articles (' + remaining + ' remaining)');
+            if (loadMoreHint) {
+              loadMoreHint.textContent = 'Showing ' + shownCount + ' of ' + matchedArticles.length + ' articles';
+            }
+          } else {
+            loadMoreWrap.style.display = 'none';
+          }
         }
       };
 
       if (searchInput) {
-        searchInput.addEventListener('input', applyFilters);
+        searchInput.addEventListener('input', function () {
+          visibleLimit = INITIAL_LIMIT;
+          applyFilters(false);
+        });
       }
 
       filterChips.forEach(function (chip) {
@@ -135,11 +176,20 @@
           filterChips.forEach(function (c) { c.classList.remove('active'); });
           this.classList.add('active');
           activeFilter = this.getAttribute('data-filter') || 'all';
-          applyFilters();
+          visibleLimit = INITIAL_LIMIT;
+          applyFilters(false);
         });
       });
 
-      applyFilters();
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', function () {
+          var prevLimit = visibleLimit;
+          visibleLimit += LOAD_STEP;
+          applyFilters(true, prevLimit);
+        });
+      }
+
+      applyFilters(false);
     }
   });
 })();
