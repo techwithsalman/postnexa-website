@@ -509,7 +509,7 @@
     </section>
 
     <!-- Featured, Trending & Recently Added Marketplace Highlights -->
-    <section style="padding: 16px 0 24px;">
+    <section id="thHighlightsSection" style="padding: 16px 0 24px;">
       <div class="sc-container">
         <div class="th-hub-section">
           <div class="th-hub-section-head">
@@ -598,7 +598,7 @@
     <section style="padding: 12px 0 64px;">
       <div class="sc-container">
         <div class="th-hub-section-head">
-          <h2 class="th-hub-section-title">All 35 Free Tools Directory</h2>
+          <h2 class="th-hub-section-title" id="thDirectoryTitle">All 35 Free Tools Directory</h2>
           <span style="font-size: 13px; color: #64748B; font-weight: 600;">Filter or search any utility above</span>
         </div>
         <div class="th-grid" id="thAllToolsGrid">
@@ -1024,7 +1024,7 @@
           <span style="font-size: 36px; display: block; margin-bottom: 12px;">🔍</span>
           <h3 style="font-size: 20px; font-weight: 800; color: #0F172A; margin: 0 0 8px;">No matching tools found</h3>
           <p style="font-size: 14.5px; color: #64748B; margin: 0 0 16px;">Try searching for a different keyword or browse all tool categories.</p>
-          <button type="button" class="th-btn th-btn-primary" onclick="document.getElementById('thHubSearch').value = ''; document.querySelector('[data-category=\'all\']').click();">Reset Filters</button>
+          <button type="button" class="th-btn th-btn-primary" id="thResetFiltersBtn">Reset Filters</button>
         </div>
       </div>
     </section>
@@ -1126,6 +1126,6 @@
   <script src="../js/config.js"></script>
   <script src="../js/pricing-config.js"></script>
   <script src="../js/main.js"></script>
-  <script src="../js/tools-hub.js?v=20261222-4"></script>
+  <script src="../js/tools-hub.js?v=20261222-5"></script>
 </body>
 </html>
